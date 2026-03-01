@@ -1,0 +1,210 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f5f5f5;
+    color: #1a1a1a;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: #1a1a1a;
+}
+
+.subtitle {
+    color: #666;
+    margin-top: 0.25rem;
+}
+
+/* Browser warning */
+.warning {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    color: #856404;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* Mic button */
+.mic-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.mic-btn {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: none;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+.mic-btn:hover {
+    background: #1d4ed8;
+    transform: scale(1.05);
+}
+
+.mic-btn.recording {
+    background: #dc2626;
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+    70% { box-shadow: 0 0 0 16px rgba(220, 38, 38, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+
+.mic-status {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Transcript */
+.transcript-section {
+    margin-bottom: 1.5rem;
+}
+
+.transcript-section h2 {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.transcript {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1rem;
+    font-size: 1.1rem;
+    min-height: 3rem;
+}
+
+.transcript .interim {
+    color: #999;
+}
+
+.transcript .error-highlight {
+    background: #fecaca;
+    border-bottom: 2px solid #dc2626;
+    border-radius: 2px;
+    padding: 0 2px;
+    cursor: help;
+}
+
+/* Results */
+.results-section {
+    margin-top: 1rem;
+}
+
+.no-errors {
+    background: #d1fae5;
+    border: 1px solid #6ee7b7;
+    color: #065f46;
+    padding: 1.25rem;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.checkmark {
+    font-size: 1.4rem;
+    margin-right: 0.5rem;
+}
+
+#errors-heading {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Error cards */
+.error-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-left: 4px solid #dc2626;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.error-card .error-context {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 0.5rem;
+}
+
+.error-card .error-context .wrong {
+    color: #dc2626;
+    text-decoration: line-through;
+    font-weight: 500;
+}
+
+.error-card .error-context .correct {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.error-card .lt-message {
+    font-size: 0.9rem;
+    color: #444;
+    margin-bottom: 0.75rem;
+}
+
+/* Claude explanation within a card */
+.error-card .claude-explanation {
+    border-top: 1px solid #eee;
+    padding-top: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.error-card .claude-explanation.loading {
+    color: #999;
+    font-style: italic;
+}
+
+.error-card .rule-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #2563eb;
+    margin-bottom: 0.25rem;
+}
+
+.error-card .explanation-text {
+    font-size: 0.9rem;
+    color: #333;
+    margin-bottom: 0.25rem;
+}
+
+.error-card .tip {
+    font-size: 0.85rem;
+    color: #7c3aed;
+    font-style: italic;
+}
